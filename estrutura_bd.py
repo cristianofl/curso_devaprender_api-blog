@@ -6,8 +6,9 @@ app = Flask(__name__)
 
 # Criar uma instância de SQLAlchemy
 app.config['SECRET_KEY'] = 'TEST123456'
-db_path = 'C:\\Users\\cristiano\\Desktop\\Curso Pythonista Autodidata\\Módulo 9\\aula 17\\db_blog.db'
-app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{db_path}'
+# db_path = 'C:\\Users\\cristiano\\Desktop\\Curso Pythonista Autodidata\\Módulo 9\\aula 17\\db_blog.db'
+# app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{db_path}'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://postgres.kmacvqltolhotnlocwee:QoBccDpDlk1dCLQq@aws-0-us-west-2.pooler.supabase.com:6543/postgres'
 
 db = SQLAlchemy(app)
 db:SQLAlchemy
