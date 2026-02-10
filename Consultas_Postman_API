@@ -1,0 +1,337 @@
+{
+  "info": {
+    "_postman_id": "6e9f6516-02b7-476c-a148-99ab83323123",
+    "name": "Curso Phytonista Autodidata",
+    "description": "### Olá, está coleção se refere as aulas praticadas no curso Phytonista Autodidata!\n\nCurso realizado na plataforma [https://devaprender.com/](https://devaprender.com/):\n\n• As requisições são aprendidas no módulo 9 do curso:\n\n\"_Como criar e usar API's integrando a um banco de dados do zero!_\"",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52171455",
+    "_collection_link": "https://go.postman.co/collection/52171455-6e9f6516-02b7-476c-a148-99ab83323123?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Módulo 9",
+      "item": [
+        {
+          "name": "Aulas API",
+          "item": [
+            {
+              "name": "Comando GET",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            },
+            {
+              "name": "Comando GET com ID",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"userId\": 1,\r\n    \"title\": \"Testando o PUT no POSTMAN\",\r\n    \"completed\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/postagem/2",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "postagem",
+                    "2"
+                  ]
+                },
+                "description": "Comando GET com ID!"
+              },
+              "response": []
+            },
+            {
+              "name": "Comando POST",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "   {\r\n        \"autor\": \"Cristiano Freitas\",\r\n        \"titulo\": \"Um Novo Começo\"\r\n    }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/postagem",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "postagem"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Comando PUT",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"autor\": \"Thomas Edison\"\r\n    }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/postagem/0",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "postagem",
+                    "0"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Comando DELETE",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/postagem/1",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "postagem",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Aula 17 - Projeto API Blog",
+          "item": [
+            {
+              "name": "GET - Autor com ID",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-access-token",
+                    "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF9hdXRvciI6MSwiZXhwIjoxNzcwNjkzOTI1fQ.A4aqX8EAJ3yBkfZNI_ghMjtI9D0x7xWCR5QGhQvpf6A",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/autores",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "autores"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST - Criando Autor",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"nome\": \"joseph\",\r\n    \"senha\": \"123456789\",\r\n    \"email\": \"joseph@email.com.br\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/autores",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "autores"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PUT - Atualizando Autor",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"nome\": \"joseph Climber\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/autores/2",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "autores",
+                    "2"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DELETE - Excluindo Autor",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/autores/2",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "autores",
+                    "2"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Teste de Login",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "password",
+                      "value": "123456",
+                      "type": "string"
+                    },
+                    {
+                      "key": "username",
+                      "value": "cristiano",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/login",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
